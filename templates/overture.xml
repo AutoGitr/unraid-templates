@@ -20,7 +20,6 @@ Runs as 99:100 (--user in Extra Parameters) and needs write access to your media
   <Category>MediaApp:Video Tools:Utilities</Category>
   <ExtraSearchTerms>plex jellyfin emby poster artwork background theme song music collections kometa posterizarr themerr tmdb mdblist radarr sonarr</ExtraSearchTerms>
   <Requires>One folder per movie and show, with seasons in subfolders.</Requires>
-  <Beta>true</Beta>
   <License>AGPL-3.0-only</License>
   <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/pwa-512x512.png</Icon>
   <WebUI>http://[IP]:[PORT:5885]/</WebUI>

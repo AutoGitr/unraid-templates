@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>overture</Name>
+  <Repository>ghcr.io/autogitr/overture:latest</Repository>
+  <Registry>https://github.com/AutoGitr/Overture/pkgs/container/overture</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/AutoGitr/Overture/issues</Support>
+  <Project>https://github.com/AutoGitr/Overture</Project>
+  <ReadMe>https://autogitr.github.io/Overture/overture/install</ReadMe>
+  <Overview>Artwork, collections and theme songs for Plex, Jellyfin and Emby. Pick art and themes by hand or on a schedule; they're saved beside your media. Build collections from criteria, lists and franchises, kept in sync on every server, and request missing titles from Radarr and Sonarr.
+
+Setup:
+1. Mount media at the same path your media server uses.
+2. Fill in the variables; each is described at https://autogitr.github.io/Overture/overture/install/environment-variables
+3. Apply the media server settings, so your server shows the local files: https://autogitr.github.io/Overture/overture/install/server-settings
+
+Runs as 99:100 (--user in Extra Parameters) and needs write access to your media.</Overview>
+  <Category>MediaApp:Video Tools:Utilities</Category>
+  <ExtraSearchTerms>plex jellyfin emby poster artwork background theme song music collections kometa posterizarr themerr tmdb mdblist radarr sonarr</ExtraSearchTerms>
+  <Requires>One folder per movie and show, with seasons in subfolders.</Requires>
+  <Beta>true</Beta>
+  <License>AGPL-3.0-only</License>
+  <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/pwa-512x512.png</Icon>
+  <WebUI>http://[IP]:[PORT:5885]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/AutoGitr/unraid-templates/main/templates/overture.xml</TemplateURL>
+  <ExtraParams>--user 99:100 --init --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=512m,mode=1777 --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
+
+  <Config Name="Web UI Port" Target="5885" Default="5885" Mode="tcp" Description="" Type="Port" Display="always" Required="true" Mask="false">5885</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/overture" Mode="rw" Description="Database, backups and cache, writable by 99:100. Use a local disk or pool." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/overture</Config>
+  <Config Name="Media" Target="/data/media" Default="" Mode="rw" Description="Your movies and shows, such as /mnt/user/data/media, writable by 99:100. Use the container path your media server uses; then no Path Map is needed." Type="Path" Display="always" Required="true" Mask="false"></Config>
+
+  <Config Name="Sign-in Mode" Target="AUTH_MODE" Default="password|oidc|both|none" Mode="" Description="password, oidc (single sign-on), both or none. With none, anyone who reaches the port has full access." Type="Variable" Display="always" Required="false" Mask="false">password</Config>
+  <Config Name="Password Hash" Target="APP_PASSWORD_HASH" Default="" Mode="" Description="Create it with: docker run --rm -it ghcr.io/autogitr/overture password hash. Paste only the part between the quotes, starting with $argon2id$. Not needed for oidc or none." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Session Expiry Days" Target="SESSION_EXPIRY_DAYS" Default="7" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">7</Config>
+
+  <Config Name="OIDC Issuer URL" Target="OIDC_ISSUER_URL" Default="" Mode="" Description="Exact issuer, including any path and trailing slash." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="OIDC Client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="OIDC Client Secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="OIDC Display Name" Target="OIDC_DISPLAY_NAME" Default="Sign in with SSO" Mode="" Description="Sign-in button text." Type="Variable" Display="always" Required="false" Mask="false">Sign in with SSO</Config>
+  <Config Name="OIDC Auto Login" Target="OIDC_AUTO_LOGIN" Default="false|true" Mode="" Description="Skip the login page." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+
+  <Config Name="App URL" Target="APP_URL" Default="" Mode="" Description="Public URL behind a reverse proxy, such as https://overture.example.com. Required for oidc. Leave empty to open Overture by IP address." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXY_CIDRS" Default="" Mode="" Description="Reverse proxy IPs or networks, comma-separated." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Media Servers" Target="MEDIA_SERVERS" Default="Plex" Mode="" Description="Plex, Jellyfin or Emby. For several, list the main one first: Plex,Jellyfin. none runs without a server. Fill in the URL and key of each server you list; Jellyfin and Emby are under Show more settings." Type="Variable" Display="always" Required="true" Mask="false">Plex</Config>
+  <Config Name="Plex Type" Target="MEDIA_SERVER_PLEX_TYPE" Default="plex" Mode="" Description="Don't change." Type="Variable" Display="always" Required="false" Mask="false">plex</Config>
+  <Config Name="Plex URL" Target="MEDIA_SERVER_PLEX_URL" Default="" Mode="" Description="Such as https://192.168.1.10:32400. Use https." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Plex Token" Target="MEDIA_SERVER_PLEX_API_KEY" Default="" Mode="" Description="X-Plex-Token. In Plex Web: Get Info, View XML, then copy it from the address bar." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Plex Verify TLS" Target="MEDIA_SERVER_PLEX_VERIFY_TLS" Default="true|false" Mode="" Description="Keep true." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Plex Path Map" Target="MEDIA_SERVER_PLEX_PATH_MAP" Default="" Mode="" Description="Only if Plex sees your media at another path. server_path=overture_path, comma-separated, such as /movies=/data/media/movies,/tv=/data/media/tv" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Jellyfin Type" Target="MEDIA_SERVER_JELLYFIN_TYPE" Default="jellyfin" Mode="" Description="Don't change." Type="Variable" Display="advanced" Required="false" Mask="false">jellyfin</Config>
+  <Config Name="Jellyfin URL" Target="MEDIA_SERVER_JELLYFIN_URL" Default="" Mode="" Description="Such as http://192.168.1.10:8096" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Jellyfin API Key" Target="MEDIA_SERVER_JELLYFIN_API_KEY" Default="" Mode="" Description="Dashboard, API Keys." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Jellyfin Verify TLS" Target="MEDIA_SERVER_JELLYFIN_VERIFY_TLS" Default="true|false" Mode="" Description="false only for a self-signed certificate." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Jellyfin Path Map" Target="MEDIA_SERVER_JELLYFIN_PATH_MAP" Default="" Mode="" Description="Only if Jellyfin sees your media at another path. server_path=overture_path, comma-separated, such as /movies=/data/media/movies,/tv=/data/media/tv" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Jellyfin Collections" Target="/jellyfin-collections" Default="" Mode="rw" Description="For collection theme songs: Jellyfin's data/collections folder. Also set Jellyfin Collections Path." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Jellyfin Collections Path" Target="MEDIA_SERVER_JELLYFIN_COLLECTIONS_PATH" Default="" Mode="" Description="/jellyfin-collections, if Jellyfin Collections is set." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Emby Type" Target="MEDIA_SERVER_EMBY_TYPE" Default="emby" Mode="" Description="Don't change." Type="Variable" Display="advanced" Required="false" Mask="false">emby</Config>
+  <Config Name="Emby URL" Target="MEDIA_SERVER_EMBY_URL" Default="" Mode="" Description="Such as http://192.168.1.10:8096, plus any base path." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Emby API Key" Target="MEDIA_SERVER_EMBY_API_KEY" Default="" Mode="" Description="Dashboard, Advanced, API Keys." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Emby Verify TLS" Target="MEDIA_SERVER_EMBY_VERIFY_TLS" Default="true|false" Mode="" Description="false only for a self-signed certificate." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Emby Path Map" Target="MEDIA_SERVER_EMBY_PATH_MAP" Default="" Mode="" Description="Only if Emby sees your media at another path. server_path=overture_path, comma-separated, such as /movies=/data/media/movies,/tv=/data/media/tv" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="TMDB Read Access Token" Target="TMDB_READ_ACCESS_TOKEN" Default="" Mode="" Description="Recommended. The API Read Access Token, not the API key, from themoviedb.org under Settings, API." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="MDBList API Key" Target="MDBLIST_API_KEY" Default="" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Radarr URL" Target="RADARR_URL" Default="" Mode="" Description="Such as http://192.168.1.10:7878" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Radarr API Key" Target="RADARR_API_KEY" Default="" Mode="" Description="Required with Radarr URL. Find it under Settings, General." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Radarr Verify TLS" Target="RADARR_VERIFY_TLS" Default="true|false" Mode="" Description="false only for a self-signed certificate." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Sonarr URL" Target="SONARR_URL" Default="" Mode="" Description="Such as http://192.168.1.10:8989" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Sonarr API Key" Target="SONARR_API_KEY" Default="" Mode="" Description="Required with Sonarr URL. Find it under Settings, General." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Sonarr Verify TLS" Target="SONARR_VERIFY_TLS" Default="true|false" Mode="" Description="false only for a self-signed certificate." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+
+  <Config Name="Notification URL" Target="NOTIFY_URL" Default="" Mode="" Description="Discord, Slack, Telegram, Gotify, ntfy or Apprise URL for finished runs." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Log Level" Target="LOG_LEVEL" Default="info|debug|warning|error|critical" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
+  <Config Name="Log Colour" Target="LOG_COLOUR" Default="true|false" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Image Workers" Target="IMAGE_WORKERS" Default="1" Mode="" Description="1-32, about 60 MB each. More than your CPU count doesn't help." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Art Download Workers" Target="ART_DOWNLOAD_WORKERS" Default="1" Mode="" Description="1-10. Higher risks rate limits." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Theme Download Workers" Target="THEME_DOWNLOAD_WORKERS" Default="1" Mode="" Description="1-4. YouTube blocks fast downloads." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="YouTube Cookies File" Target="YOUTUBE_COOKIES_FILE" Default="" Mode="" Description="Only if YouTube asks you to sign in. Such as /config/cookies.txt." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

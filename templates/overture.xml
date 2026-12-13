@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Container version="2">
-  <Name>overture</Name>
+  <Name>Overture</Name>
   <Repository>ghcr.io/autogitr/overture:latest</Repository>
   <Registry>https://github.com/AutoGitr/Overture/pkgs/container/overture</Registry>
   <Network>bridge</Network>

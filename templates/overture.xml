@@ -21,7 +21,7 @@ Runs as 99:100 (--user in Extra Parameters) and needs write access to your media
   <ExtraSearchTerms>plex jellyfin emby poster artwork background theme song music collections kometa posterizarr themerr tmdb mdblist radarr sonarr</ExtraSearchTerms>
   <Requires>One folder per movie and show, with seasons in subfolders.</Requires>
   <License>AGPL-3.0-only</License>
-  <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/pwa-512x512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/apple-touch-icon.png</Icon>
   <WebUI>http://[IP]:[PORT:5885]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/AutoGitr/unraid-templates/main/templates/overture.xml</TemplateURL>
   <ExtraParams>--user 99:100 --init --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=512m,mode=1777 --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>

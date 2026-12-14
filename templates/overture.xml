@@ -22,6 +22,10 @@ Runs as 99:100 (--user in Extra Parameters) and needs write access to your media
   <Requires>One folder per movie and show, with seasons in subfolders.</Requires>
   <License>AGPL-3.0-only</License>
   <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/apple-touch-icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/AutoGitr/Overture/main/docs/overture/images/movie-background-split.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/AutoGitr/Overture/main/docs/overture/images/movie-themes-dark.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/AutoGitr/Overture/main/docs/overture/images/collection-configure-dark.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/AutoGitr/Overture/main/docs/overture/images/operations-assets-dark.webp</Screenshot>
   <WebUI>http://[IP]:[PORT:5885]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/AutoGitr/unraid-templates/main/templates/overture.xml</TemplateURL>
   <ExtraParams>--user 99:100 --init --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=512m,mode=1777 --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>

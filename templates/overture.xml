@@ -26,7 +26,7 @@ Runs as 99:100 (--user in Extra Parameters) and needs write access to your media
   <ExtraSearchTerms>plex jellyfin emby poster artwork background theme song music collections kometa posterizarr themerr tmdb mdblist radarr sonarr</ExtraSearchTerms>
   <Requires>One folder per movie and show, with seasons in subfolders.</Requires>
   <License>AGPL-3.0-only</License>
-  <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/apple-touch-icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/pwa-512x512.png</Icon>
   <Screenshot>https://raw.githubusercontent.com/AutoGitr/Overture/main/docs/overture/images/movie-background-split.webp</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/AutoGitr/Overture/main/docs/overture/images/movie-themes-dark.webp</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/AutoGitr/Overture/main/docs/overture/images/collection-configure-dark.webp</Screenshot>

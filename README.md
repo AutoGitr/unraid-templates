@@ -2,7 +2,7 @@
 
 [Community Apps](https://ca.unraid.net) template for
 [Overture](https://github.com/AutoGitr/Overture): artwork, collections and
-theme songs for Plex, Jellyfin and Emby.
+theme music for Plex, Jellyfin and Emby.
 
 ## Install
 

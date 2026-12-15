@@ -9,7 +9,12 @@
   <Support>https://github.com/AutoGitr/Overture/issues</Support>
   <Project>https://github.com/AutoGitr/Overture</Project>
   <ReadMe>https://autogitr.github.io/Overture/overture/install</ReadMe>
-  <Overview>Artwork, collections and theme songs for Plex, Jellyfin and Emby. Pick art and themes by hand or on a schedule; they're saved beside your media. Build collections from criteria, lists and franchises, kept in sync on every server, and request missing titles from Radarr and Sonarr.
+  <Overview>Complete control of the artwork, theme music and collections of your Plex, Jellyfin and Emby libraries. Choose everything yourself, or automate it with OvertureDB, the community catalog of art and themes.
+
+- Artwork: Choose posters, backgrounds and season posters from your media servers, TMDB and OvertureDB, or upload your own.
+- Theme music: Preview and save themes from OvertureDB, LizardByte's ThemerrDB and YouTube.
+- Collections: Build them from 50+ criteria, lists, franchises and people, or create one per decade, genre or studio.
+- Local files: Art and themes are saved beside your media, so all your servers can use them and they survive reinstalls.
 
 Setup:
 1. Mount media at the same path your media server uses.
@@ -59,7 +64,7 @@ Runs as 99:100 (--user in Extra Parameters) and needs write access to your media
   <Config Name="Jellyfin API Key" Target="MEDIA_SERVER_JELLYFIN_API_KEY" Default="" Mode="" Description="Dashboard, API Keys." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="Jellyfin Verify TLS" Target="MEDIA_SERVER_JELLYFIN_VERIFY_TLS" Default="true|false" Mode="" Description="false only for a self-signed certificate." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
   <Config Name="Jellyfin Path Map" Target="MEDIA_SERVER_JELLYFIN_PATH_MAP" Default="" Mode="" Description="Only if Jellyfin sees your media at another path. server_path=overture_path, comma-separated, such as /movies=/data/media/movies,/tv=/data/media/tv" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="Jellyfin Collections" Target="/jellyfin-collections" Default="" Mode="rw" Description="For collection theme songs: Jellyfin's data/collections folder. Also set Jellyfin Collections Path." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Jellyfin Collections" Target="/jellyfin-collections" Default="" Mode="rw" Description="For collection theme music: Jellyfin's data/collections folder. Also set Jellyfin Collections Path." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Jellyfin Collections Path" Target="MEDIA_SERVER_JELLYFIN_COLLECTIONS_PATH" Default="" Mode="" Description="/jellyfin-collections, if Jellyfin Collections is set." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="Emby Type" Target="MEDIA_SERVER_EMBY_TYPE" Default="emby" Mode="" Description="Don't change." Type="Variable" Display="advanced" Required="false" Mask="false">emby</Config>

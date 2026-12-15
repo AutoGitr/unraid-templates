@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommunityApplications>
   <Profile>
-Unraid template for Overture: artwork, collections and theme songs for Plex, Jellyfin and Emby. Maintained by the Overture developer. Support: https://github.com/AutoGitr/Overture/issues
+Unraid template for Overture: artwork, collections and theme music for Plex, Jellyfin and Emby. Support: https://github.com/AutoGitr/Overture/issues
   </Profile>
   <Icon>https://raw.githubusercontent.com/AutoGitr/Overture/main/frontend/public/pwa-512x512.png</Icon>
   <WebPage>https://github.com/AutoGitr/Overture</WebPage>
